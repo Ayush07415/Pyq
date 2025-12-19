@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WBJEE Paper Viewer</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="viewer-body">
+
+<header class="viewer-header">
+    WBJEE Question Paper Viewer
+</header>
+
+<iframe id="pdfViewer"></iframe>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const year = params.get("year");
+    const paper = params.get("paper");
+
+    if (year && paper) {
+        document.getElementById("pdfViewer").src =
+            `/pyq/view/${year}/${paper}`;
+    } else {
+        document.body.innerHTML =
+            "<h2 class='error-text'>Invalid Paper Link</h2>";
+    }
+</script>
+
+</body>
+</html>

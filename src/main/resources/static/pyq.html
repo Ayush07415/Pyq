@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WBJEE PYQ Portal</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="edu-header">
+    <div class="logo">WBJEE PYQ Portal</div>
+    <div class="subtitle">Previous Year Question Papers</div>
+</header>
+
+<main class="container">
+
+    <!-- Controls -->
+    <div class="controls">
+        <select id="yearFilter">
+            <option value="all">All Years</option>
+        </select>
+
+        <input type="text" id="searchInput" placeholder="Search by subject (Math, Physics...)">
+    </div>
+
+    <div id="years"></div>
+</main>
+
+<footer class="edu-footer">
+    © WBJEE PYQ Portal | Educational Use Only
+</footer>
+
+<script>
+    let pyqData = {};
+
+    fetch("/pyq")
+        .then(res => res.json())
+        .then(data => {
+            pyqData = data;
+            populateYearDropdown(data);
+            renderPapers();
+        });
+
+    function populateYearDropdown(data) {
+        const yearFilter = document.getElementById("yearFilter");
+        Object.keys(data)
+            .sort((a,b) => b-a)
+            .forEach(year => {
+                const opt = document.createElement("option");
+                opt.value = year;
+                opt.textContent = year;
+                yearFilter.appendChild(opt);
+            });
+    }
+
+    document.getElementById("yearFilter").addEventListener("change", renderPapers);
+    document.getElementById("searchInput").addEventListener("input", renderPapers);
+
+    function renderPapers() {
+        const yearsDiv = document.getElementById("years");
+        const selectedYear = document.getElementById("yearFilter").value;
+        const search = document.getElementById("searchInput").value.toLowerCase();
+
+        yearsDiv.innerHTML = "";
+
+        Object.keys(pyqData)
+            .sort((a,b)=>b-a)
+            .filter(y => selectedYear === "all" || y === selectedYear)
+            .forEach(year => {
+                const yearBox = document.createElement("div");
+                yearBox.className = "year-box";
+                yearBox.innerHTML = `<h3>WBJEE ${year}</h3>`;
+
+                pyqData[year]
+                    .filter(p => p.subject.toLowerCase().includes(search))
+                    .forEach(paper => {
+                        const row = document.createElement("div");
+                        row.className = "paper";
+                        row.innerHTML = `
+                            <span>${paper.subject}</span>
+                            <div class="actions">
+                                <a class="btn view-btn"
+                                   href="/instructions.html?year=${year}&paper=${paper.paper}">
+                                   View
+                                </a>
+                                <a class="btn download-btn"
+                                   href="/pyq/download/${year}/${paper.paper}">
+                                   Download
+                                </a>
+                            </div>
+                        `;
+                        yearBox.appendChild(row);
+                    });
+
+                yearsDiv.appendChild(yearBox);
+            });
+    }
+</script>
+
+</body>
+</html>

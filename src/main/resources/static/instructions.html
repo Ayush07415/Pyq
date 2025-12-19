@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Instructions</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="instruction-box">
+    <h2>Instructions Before Viewing</h2>
+    <ul>
+        <li>This question paper is for practice purposes only.</li>
+        <li>Do not rely on PYQs alone for preparation.</li>
+        <li>Time yourself while solving for better practice.</li>
+        <li>Ensure stable internet for PDF viewing.</li>
+    </ul>
+
+    <button id="continueBtn">Continue to Question Paper</button>
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const year = params.get("year");
+    const paper = params.get("paper");
+
+    document.getElementById("continueBtn").onclick = () => {
+        window.location.href = `/viewer.html?year=${year}&paper=${paper}`;
+    };
+</script>
+
+</body>
+</html>
